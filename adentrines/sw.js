@@ -1,6 +1,6 @@
 // Offline support: pages are fetched fresh when online (falling back to cache), static files are
 // served from cache first. Bump VERSION to drop old caches.
-const VERSION = 'inl-202612102156';
+const VERSION = 'inl-202612230539';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg'])).catch(() => {}));
