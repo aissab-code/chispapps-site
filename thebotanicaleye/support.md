@@ -21,8 +21,8 @@ the app asks your permission to send the photo to the artificial intelligence th
 A set number every week; the app shows how many are left. Premium removes the limit.
 
 **What does Premium include, and how much is it?**
-Unlimited scans and the full set of care features. The current price, in your currency, is on
-the upgrade screen (Profile › Upgrade to Premium).
+Unlimited scans and questions. Premium is not on sale yet: Profile › Upgrade to Premium shows
+the planned price and lets you join the waiting list. Nothing is charged.
 
 **I have a code. Where do I enter it?**
 Codes are redeemed in the store, not inside the app. Open Profile › Upgrade to Premium and tap

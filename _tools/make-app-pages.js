@@ -1,5 +1,6 @@
 // Builds the app landing pages: repasito/, thebotanicaleye/, truckrouteplanner/, ludora/ (index.html each).
 // Text comes from the English store listings; legal links point at the existing pages next to each index.
+// An app with an `es` block also gets a Spanish page in <dir>/es/.
 // Run from the repo root: node _tools/make-app-pages.js
 const fs = require('fs');
 const path = require('path');
@@ -97,9 +98,10 @@ const APPS = [
       ['bell', 'Never forget care', 'A daily schedule and gentle reminders for watering, feeding and repotting.'],
     ],
     plans: [
-      { name: 'Free', price: 'Free forever', items: ['5 scans a week', '3 questions a day', 'Your plant collection'] },
-      { name: 'Premium', price: 'Monthly or yearly · cancel anytime', hl: true, items: ['Unlimited scans and questions', 'Full care plans for every plant', 'Reminders for every plant'] },
+      { name: 'Free', price: 'Free forever', hl: true, items: ['5 scans a week', '3 questions a day', 'Care guide, reminders and your plant collection'] },
+      { name: 'Premium', price: 'Not on sale yet', items: ['Unlimited scans and questions', 'Join the waiting list in the app and it will tell you when Premium opens', 'Nothing is charged'] },
     ],
+    plansTitle: 'Free to use. Premium comes later.',
     note: 'Results come from AI and can be wrong. Never use the app to decide whether a plant is safe to eat or touch. Your photos are analysed and not kept on our servers.',
     legal: [
       ['support', 'Help', 'English'], ['soporte', 'Ayuda', 'Español'],
@@ -107,6 +109,37 @@ const APPS = [
       ['terms', 'Terms of use', 'English'], ['terminos', 'Condiciones de uso', 'Español'],
       ['partners/', 'Partners', 'Garden centres, creators and friends'],
     ],
+    es: {
+      name: 'Ojo Botánico',
+      category: 'Plantas y jardín',
+      title: 'Ojo Botánico: identificar plantas por foto y cuidarlas',
+      description: 'Identifica cualquier planta con una foto, descubre qué le pasa si está enferma y recibe un plan de cuidados con recordatorios de riego. Gratis en iPhone y Android.',
+      headline: 'Salva tu planta con una sola foto.',
+      lead: 'Haz una foto a una hoja o a una flor y descubre qué planta es, cómo está de salud y cómo cuidarla. Una guía de campo tranquila y una compañera para tus plantas, siempre en el bolsillo.',
+      chips: ['Empieza gratis', 'Modo claro y oscuro', '26 idiomas'],
+      media: { video: 'media/botanicaleye-promo-es.mp4', poster: 'media/botanicaleye-promo-poster-es.jpg', label: 'Vídeo de presentación de Ojo Botánico' },
+      featTitle: 'Todo lo que necesitan tus plantas, de un vistazo.',
+      featSub: 'Identifica, diagnostica y cuida, con respuestas honestas cuando la IA no está segura.',
+      features: [
+        ['leaf', 'Identifica en segundos', 'Apunta con la cámara o elige una foto y descubre qué planta es.'],
+        ['pulse', 'Revisa su salud', 'Manchas, hojas amarillas, plagas, exceso o falta de riego.'],
+        ['sun', 'Cuidados de un vistazo', 'Riego, luz, temperatura, sustrato y estaciones para esa planta.'],
+        ['help', 'Honesta si duda', 'Cuando no está segura te lo dice, te enseña qué otra planta podría ser y cómo distinguirlas.'],
+        ['book', 'Tu colección', 'Ponles nombre a tus plantas, añade notas, búscalas y sigue su evolución con nuevas fotos.'],
+        ['bell', 'No olvides ningún cuidado', 'Un calendario diario y recordatorios amables para regar, abonar y trasplantar.'],
+      ],
+      plans: [
+        { name: 'Gratis', price: 'Gratis para siempre', hl: true, items: ['5 escaneos a la semana', '3 preguntas al día', 'Guía de cuidados, recordatorios y tu colección de plantas'] },
+        { name: 'Premium', price: 'Todavía no está a la venta', items: ['Escaneos y preguntas ilimitados', 'Apúntate a la lista de espera en la app y te avisará cuando abra', 'No se cobra nada'] },
+      ],
+      plansTitle: 'Úsala gratis. Premium llegará más adelante.',
+      note: 'Los resultados vienen de una IA y pueden equivocarse. Nunca uses la app para decidir si una planta se puede comer o tocar sin peligro. Tus fotos se analizan y no se guardan en nuestros servidores.',
+      legal: [
+        ['soporte', 'Ayuda', 'Preguntas frecuentes y contacto'],
+        ['privacidad', 'Política de privacidad', 'Qué datos usamos y para qué'],
+        ['terminos', 'Condiciones de uso', 'Uso de la app y Premium'],
+      ],
+    },
   },
   {
     dir: 'truckrouteplanner',
@@ -169,33 +202,66 @@ const APPS = [
   },
 ];
 
+// Fixed page texts, per language.
+const UI = {
+  en: {
+    iosSmall: 'Download on the', androidSmall: 'Get it on', soon: 'Coming soon to the', tour: 'Watch the short tour (with sound)',
+    home: 'Chispapps home', page: 'Page', features: 'Features', pricing: 'Pricing', help: 'Help and legal', allApps: 'All apps',
+    plansTitle: 'Free to start. Upgrade only if you need more.', helpTitle: 'Questions, privacy and your data.',
+    contact: (mail) => `Anything else? Write to ${mail}. We read every message.`, otherApps: 'Other apps',
+    inStores: (n) => `In the stores as “${n}”.`,
+  },
+  es: {
+    iosSmall: 'Consíguelo en el', androidSmall: 'Disponible en', soon: 'Muy pronto en', tour: 'Mira el vídeo corto (con sonido)',
+    home: 'Inicio de Chispapps', page: 'Página', features: 'Funciones', pricing: 'Precio', help: 'Ayuda y privacidad', allApps: 'Todas las apps',
+    plansTitle: 'Empieza gratis.', helpTitle: 'Dudas, privacidad y tus datos.',
+    contact: (mail) => `¿Algo más? Escribe a ${mail}. Leemos todos los mensajes.`, otherApps: 'Otras apps',
+    inStores: (n) => `En las tiendas como «${n}».`,
+  },
+};
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function store(kind, url) {
-  const label = kind === 'ios' ? ['Download on the', 'App Store'] : ['Get it on', 'Google Play'];
+function store(kind, url, ui) {
+  const label = kind === 'ios' ? [ui.iosSmall, 'App Store'] : [ui.androidSmall, 'Google Play'];
   const icon = kind === 'ios' ? APPLE : PLAY;
-  if (!url) return `<span class="store soon" aria-disabled="true">${icon}<span><small>Coming soon to the</small><b>${label[1]}</b></span></span>`;
+  if (!url) return `<span class="store soon" aria-disabled="true">${icon}<span><small>${ui.soon}</small><b>${label[1]}</b></span></span>`;
   return `<a class="store" href="${url}" rel="noopener">${icon}<span><small>${label[0]}</small><b>${label[1]}</b></span></a>`;
 }
 
-function media(a) {
+function media(a, ui, up) {
   const m = a.media;
   if (m.video && m.wide) {
-    return `<div><div class="screen"><video controls playsinline preload="metadata" poster="${m.poster}" aria-label="${esc(m.label)}"><source src="${m.video}" type="video/mp4"></video></div><p class="caption">Watch the short tour (with sound)</p></div>`;
+    return `<div><div class="screen"><video controls playsinline preload="metadata" poster="${up}${m.poster}" aria-label="${esc(m.label)}"><source src="${up}${m.video}" type="video/mp4"></video></div><p class="caption">${ui.tour}</p></div>`;
   }
   if (m.video) {
-    return `<div><div class="phone"><video controls playsinline preload="metadata" poster="${m.poster}" aria-label="${esc(m.label)}"><source src="${m.video}" type="video/mp4"></video></div><p class="caption">Watch the short tour (with sound)</p></div>`;
+    return `<div><div class="phone"><video controls playsinline preload="metadata" poster="${up}${m.poster}" aria-label="${esc(m.label)}"><source src="${up}${m.video}" type="video/mp4"></video></div><p class="caption">${ui.tour}</p></div>`;
   }
-  return `<div><div class="phone shot"><img src="${m.img}" alt="${esc(m.alt)}" width="540" loading="eager"></div><p class="caption">${esc(m.caption)}</p></div>`;
+  return `<div><div class="phone shot"><img src="${up}${m.img}" alt="${esc(m.alt)}" width="540" loading="eager"></div><p class="caption">${esc(m.caption)}</p></div>`;
 }
 
-function page(a) {
-  const others = APPS.filter((o) => o !== a).map((o) => `<a href="/${o.dir}/">${esc(o.name)}</a>`).join('');
+function page(app, lang = 'en') {
+  const ui = UI[lang];
+  const a = lang === 'en' ? app : { ...app, ...app[lang] };
+  const up = lang === 'en' ? '' : '../';
+  const base = `https://chispapps.com/${a.dir}/`;
+  const self = lang === 'en' ? base : `${base}${lang}/`;
+  // Pages with a Spanish twin: search-engine links, a language switch, and Spanish browsers
+  // that open the English address go to the Spanish page (?lang=en keeps the English one).
+  const alternates = app.es ? `
+<link rel="canonical" href="${self}">
+<link rel="alternate" hreflang="en" href="${base}">
+<link rel="alternate" hreflang="es" href="${base}es/">
+<link rel="alternate" hreflang="x-default" href="${base}">${lang === 'en' ? `
+<script>if (/^es\\b/i.test(navigator.language || '') && !/[?&]lang=en\\b/.test(location.search)) location.replace('es/' + location.search + location.hash);</script>` : ''}` : '';
+  const back = `<a class="back" href="/#apps">${ui.allApps}</a>`;
+  const right = !app.es ? back : `<div class="right">${lang === 'en' ? '<a class="lang" href="es/" hreflang="es" lang="es">Español</a>' : '<a class="lang" href="../?lang=en" hreflang="en" lang="en">English</a>'}${back}</div>`;
+  const others = APPS.filter((o) => o !== app).map((o) => `<a href="/${o.dir}/">${esc(o.name)}</a>`).join('');
   const plans = a.plans ? `
   <section id="pricing">
     <div class="wrap">
-      <span class="eyebrow">Pricing</span>
-      <h2 class="title">Free to start. Upgrade only if you need more.</h2>
+      <span class="eyebrow">${ui.pricing}</span>
+      <h2 class="title">${esc(a.plansTitle || ui.plansTitle)}</h2>
       <div class="plans">
         ${a.plans.map((p) => `<div class="plan${p.hl ? ' hl' : ''}"><h3>${esc(p.name)}</h3><p class="price">${esc(p.price)}</p><ul>${p.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('\n        ')}
       </div>
@@ -207,7 +273,7 @@ function page(a) {
   </section>` : '');
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -217,9 +283,9 @@ function page(a) {
 <meta property="og:title" content="${esc(a.title)}">
 <meta property="og:description" content="${esc(a.description)}">
 <meta property="og:image" content="https://chispapps.com/${a.dir}/${a.media.poster || a.media.img}">
-<meta property="og:url" content="https://chispapps.com/${a.dir}/">
-<link rel="icon" href="media/icon.jpg">
-<link rel="apple-touch-icon" href="media/icon.jpg">
+<meta property="og:url" content="${self}">${alternates}
+<link rel="icon" href="${up}media/icon.jpg">
+<link rel="apple-touch-icon" href="${up}media/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -229,31 +295,31 @@ function page(a) {
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Chispapps home">Chisp<span class="app">apps</span></a>
-    <nav class="links" aria-label="Page">
-      <a href="#features">Features</a>${a.plans ? '\n      <a href="#pricing">Pricing</a>' : ''}
-      <a href="#help">Help and legal</a>
+    <a class="brand" href="/" aria-label="${ui.home}">Chisp<span class="app">apps</span></a>
+    <nav class="links" aria-label="${ui.page}">
+      <a href="#features">${ui.features}</a>${a.plans ? `\n      <a href="#pricing">${ui.pricing}</a>` : ''}
+      <a href="#help">${ui.help}</a>
     </nav>
-    <a class="back" href="/#apps">All apps</a>
+    ${right}
   </div>
 </header>
 <main>
   <section class="hero">
     <div class="wrap${a.media.wide ? ' wide' : ''}">
       <div>
-        <div class="app-id"><img src="media/icon.jpg" alt="" width="64" height="64"><div><span class="cat">${esc(a.category)}</span><b>${esc(a.name)}</b></div></div>
+        <div class="app-id"><img src="${up}media/icon.jpg" alt="" width="64" height="64"><div><span class="cat">${esc(a.category)}</span><b>${esc(a.name)}</b></div></div>
         <h1>${esc(a.headline)}</h1>
         <p class="lead">${esc(a.lead)}</p>
-        <div class="stores">${store('ios', a.ios)}${store('android', a.android)}</div>
-        ${a.storeName ? `<p class="caption" style="text-align:left">In the stores as “${esc(a.storeName)}”.</p>` : ''}
+        <div class="stores">${store('ios', a.ios, ui)}${store('android', a.android, ui)}</div>
+        ${a.storeName ? `<p class="caption" style="text-align:left">${ui.inStores(esc(a.storeName))}</p>` : ''}
         <div class="chips">${a.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>
       </div>
-      ${media(a)}
+      ${media(a, ui, up)}
     </div>
   </section>
   <section id="features" class="feat-sec">
     <div class="wrap">
-      <span class="eyebrow">Features</span>
+      <span class="eyebrow">${ui.features}</span>
       <h2 class="title">${esc(a.featTitle)}</h2>
       <p class="sub">${esc(a.featSub)}</p>
       <div class="features">
@@ -263,19 +329,19 @@ function page(a) {
   </section>${plans}
   <section id="help">
     <div class="wrap">
-      <span class="eyebrow">Help and legal</span>
-      <h2 class="title">Questions, privacy and your data.</h2>
+      <span class="eyebrow">${ui.help}</span>
+      <h2 class="title">${ui.helpTitle}</h2>
       <div class="legal">
-        ${a.legal.map(([href, b, s]) => `<a href="${href}"><b>${esc(b)}</b><span>${esc(s)}</span></a>`).join('\n        ')}
+        ${a.legal.map(([href, b, s]) => `<a href="${up}${href}"><b>${esc(b)}</b><span>${esc(s)}</span></a>`).join('\n        ')}
       </div>
-      <p class="contact">Anything else? Write to <a href="mailto:aissa.b.code@gmail.com">aissa.b.code@gmail.com</a>. We read every message.</p>
+      <p class="contact">${ui.contact('<a href="mailto:aissa.b.code@gmail.com">aissa.b.code@gmail.com</a>')}</p>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <a class="brand" href="/" style="font-size:1rem">Chisp<span class="app">apps</span></a>
-    <nav aria-label="Other apps">${others}</nav>
+    <nav aria-label="${ui.otherApps}">${others}</nav>
     <span>© 2026 Chispapps · chispapps.com</span>
   </div>
 </footer>
@@ -288,4 +354,10 @@ for (const a of APPS) {
   const out = path.join(ROOT, a.dir, 'index.html');
   fs.writeFileSync(out, page(a));
   console.log('wrote', path.relative(ROOT, out));
+  if (a.es) {
+    const outEs = path.join(ROOT, a.dir, 'es', 'index.html');
+    fs.mkdirSync(path.dirname(outEs), { recursive: true });
+    fs.writeFileSync(outEs, page(a, 'es'));
+    console.log('wrote', path.relative(ROOT, outEs));
+  }
 }

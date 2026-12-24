@@ -43,6 +43,9 @@ h2.title { font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.15; letter-spac
 .links a:hover { color: var(--navy); }
 .back { font-size: .9rem; font-weight: 600; color: var(--slate); }
 .back:hover { color: var(--navy); }
+.right { display: flex; align-items: center; gap: 18px; }
+.lang { font-size: .9rem; font-weight: 600; color: var(--accent); }
+.lang:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Hero */

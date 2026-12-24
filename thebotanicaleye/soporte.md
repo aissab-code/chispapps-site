@@ -21,8 +21,8 @@ app te pide permiso para enviar la foto a la inteligencia artificial que la anal
 Un número fijo cada semana; la app te muestra los que te quedan. Premium elimina el límite.
 
 **¿Qué incluye Premium y cuánto cuesta?**
-Escaneos ilimitados y todas las funciones de cuidado. El precio actual, en tu moneda, está en
-la pantalla de mejora (Perfil › Actualizar a Premium).
+Escaneos y preguntas ilimitados. Premium todavía no está a la venta: en Perfil › Actualizar a
+Premium verás el precio previsto y podrás apuntarte a la lista de espera. No se cobra nada.
 
 **Tengo un código. ¿Dónde lo meto?**
 Los códigos se canjean en la tienda, no dentro de la app. Ve a Perfil › Actualizar a Premium y
