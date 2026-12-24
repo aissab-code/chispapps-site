@@ -68,6 +68,6 @@ export const subjectAt = (g, l, n) => { const { T, all } = levelPlan(g, l); retu
 // az n. feladat (1–5000); salt: csere, ha két feladat véletlenül egyforma lenne
 export function build(g, l, n, salt = 0, tag = '') {
   const { T, all } = levelPlan(g, l), [, i, j] = all[n - 1], t = T[i];
-  for (let s = 0; s < 20; s++) try { const x = GEN[t.id](rng(hash(`${tag}${g}/${l}/${t.t}/${j}/${salt}/${s}`)), t.p); x.sj = subjOf(t); x.gen = t.id; return x; } catch (e) { if (!/^(nono|knight)$/.test(e.message)) throw e; }
+  for (let s = 0; s < 20; s++) try { const x = GEN[t.id](rng(hash(`${tag}${g}/${l}/${t.t}/${j}/${salt}/${s}`)), t.p); x.sj = subjOf(t); x.gen = t.id; if (x.t === 'order') x.rows.forEach(w => { if (w.tiles.length > 1 && w.tiles.join('|') === w.ans.join('|')) w.tiles.push(w.tiles.shift()); }); return x; } catch (e) { if (!/^(nono|knight)$/.test(e.message)) throw e; }
   throw new Error('Nem sikerült: ' + t.id);
 }

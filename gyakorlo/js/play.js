@@ -5,6 +5,8 @@ export const btn = (cls, html, fn, label) => { const b = el('button', cls, html)
 const num = s => { s = String(s).replace(/[\s\u00a0.](?=\d{3}(\D|$))/g, m => m === '.' ? '.' : '').replace(/[\s\u00a0]/g, '').replace(/−|–/g, '-').replace(',', '.'); const f = s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); return f ? f[1] / f[2] : /^-?\d*\.?\d+$/.test(s) ? +s : NaN; };
 const state = (e, s) => { e.classList.remove('ok', 'no'); if (s) e.classList.add(s); };
 const res = (good, all) => ({ ok: good === all, good, all });
+// Keverés úgy, hogy ne maradjon minden a helyén.
+export const mixed = (r, n) => { const o = r.shuffle(range(0, n - 1)); if (n > 1 && o.every((v, i) => v === i)) o.push(o.shift()); return o; };
 const upper = s => s.toLocaleUpperCase('hu');
 
 function numInput(label) { const i = el('input', 'num'); i.type = 'text'; i.autocomplete = 'off'; i.spellcheck = false; i.maxLength = 14; i.inputMode = matchMedia('(pointer: coarse)').matches ? 'none' : 'decimal'; i.setAttribute('aria-label', label); i.addEventListener('input', () => { state(i); i.style.setProperty('--n', Math.max(4, i.value.length + 1)); }); return i; }
@@ -48,7 +50,7 @@ const T = {
     return { el: root, check() { let g = 0; gaps.forEach(z => { const ok = z.t !== null && x.bank[z.t] === z.a; z.st = ok ? 'ok' : 'no'; if (ok) g++; }); if (g === gaps.length) gaps.forEach(z => z.lock = 1); act = -1; draw(); return res(g, gaps.length); }, reveal() { const u = new Set(); gaps.forEach(z => { z.t = x.bank.findIndex((c, k) => c === z.a && !u.has(k)); u.add(z.t); z.st = ''; }); draw(); } };
   },
   match(x, r) {
-    const root = el('div', 'match' + (x.long ? ' long' : '')), n = x.pairs.length, ro = r.shuffle(range(0, n - 1)), link = Array(n).fill(null); let sel = null, lock = 0, st = null;
+    const root = el('div', 'match' + (x.long ? ' long' : '')), n = x.pairs.length, ro = mixed(r, n), link = Array(n).fill(null); let sel = null, lock = 0, st = null;
     const L = x.pairs.map((p, i) => btn('mt', `<i></i><span>${p[0]}</span>`, () => pick(0, i))), R = ro.map((k, j) => btn('mt', `<i></i><span>${x.pairs[k][1]}</span>`, () => pick(1, j)));
     const draw = () => { L.forEach((b, i) => { b.className = 'mt' + (link[i] !== null ? ' c' + i : '') + (sel && sel[0] === 0 && sel[1] === i ? ' act' : ''); b.querySelector('i').textContent = link[i] !== null ? i + 1 : ''; if (st && link[i] !== null) b.classList.add(st[i]); }); R.forEach((b, j) => { const i = link.indexOf(j); b.className = 'mt' + (i >= 0 ? ' c' + i : '') + (sel && sel[0] === 1 && sel[1] === j ? ' act' : ''); b.querySelector('i').textContent = i >= 0 ? i + 1 : ''; if (st && i >= 0) b.classList.add(st[i]); }); };
     const pick = (s, k) => { if (lock) return; st = null; if (s === 0) link[k] = null; else { const i = link.indexOf(k); if (i >= 0) link[i] = null; } if (sel && sel[0] !== s) { const i = s ? sel[1] : k, j = s ? k : sel[1]; link[i] = j; sel = null; } else sel = sel && sel[1] === k ? null : [s, k]; draw(); };
