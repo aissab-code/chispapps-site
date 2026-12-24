@@ -1,0 +1,52 @@
+// Korcsoport oldala: szintválasztó, feladatlista (#2) és feladat (#2-137).
+import { COUNT, LEVELS, GROUPS, SUBJ, store, marks, mark, sums } from './conf.js';
+import { build, subjectAt } from './plan.js';
+import { SALTS } from './salts.js';
+import { play, el, btn } from './play.js';
+const g = +document.body.dataset.g, G = GROUPS[g], $ = s => document.querySelector(s), views = { levels: $('#levels'), list: $('#list'), ex: $('#ex') }, base = document.title, nf = n => n >= 10000 ? n.toLocaleString('hu-HU') : String(n);
+let filter = store.get(`gyakorlo.szuro.${G.id}`) || '', cur = null;
+export const get = (l, n) => build(g, l, n, SALTS[g][l][n] || 0);
+const fits = (l, n) => !filter || subjectAt(g, l, n) === filter, seek = (l, n, d = 1) => { for (let i = n + d; i >= 1 && i <= COUNT; i += d) if (fits(l, i)) return i; return null; };
+const link = (l, n) => `#${l + 1}${n ? '-' + n : ''}`, where = l => +(store.get(`gyakorlo.hol.${G.id}.${l + 1}`) || 0);
+const resume = l => { const m = marks(g, l), w = where(l) || 1; if (!m[w] && fits(l, w)) return w; for (let i = w; i <= COUNT; i++) if (!m[i] && fits(l, i)) return i; for (let i = 1; i < w; i++) if (!m[i] && fits(l, i)) return i; return 1; };
+function show(v) { for (const k in views) views[k].hidden = k !== v; if (cur?.off) cur.off(); cur = null; $('#keypad').hidden = true; speechSynthesis?.cancel?.(); }
+
+function levels() { show('levels'); document.title = base; document.querySelectorAll('[data-level]').forEach(c => { const l = +c.dataset.level, s = sums(g, l); c.querySelector('.prog').innerHTML = s.done ? `<b>${nf(s.done)}</b> kész az 5000-ből, <b class="dots">${nf(s.dots)}</b> piros pont` : 'Még nem kezdted el.'; }); }
+
+function chips(l, redraw) { const d = el('div', 'chips'); d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Tantárgy'); [['', 'Minden'], ...Object.entries(SUBJ)].filter(([k]) => !k || !(g === 0 && k === 'e')).forEach(([k, n]) => { const b = btn('chip' + (k ? ' s-' + k : ''), n, () => { filter = k; store.set(`gyakorlo.szuro.${G.id}`, k); redraw(); }); b.setAttribute('aria-pressed', filter === k); d.append(b); }); return d; }
+
+function list(l, page) {
+  show('list'); const v = views.list, m = marks(g, l), s = sums(g, l), w = where(l); page ??= Math.floor(((w || 1) - 1) / 100); document.title = `${LEVELS[l]} – ${base}`;
+  const top = el('div', 'lhead', `<p class="crumb"><a href="#">${G.name}</a> › ${l + 1}. szint</p><h1 tabindex="-1">${LEVELS[l]}</h1><p class="prog">${s.done ? `<b>${nf(s.done)}</b> kész az 5000-ből, <b class="dots">${nf(s.dots)}</b> piros pont` : '5000 különböző feladat. Kezdd bárhol!'}</p>`), acts = el('div', 'acts'), r = resume(l);
+  acts.append(Object.assign(el('a', 'main', s.done || w ? `Folytatás: ${r}. feladat` : 'Kezdjük!'), { href: link(l, r) }), btn('ghostb', 'Véletlen feladat', () => { let n; for (let i = 0; i < 400; i++) { n = 1 + Math.floor(Math.random() * COUNT); if (fits(l, n) && !m[n]) break; } location.hash = link(l, n); }));
+  const f = el('form', 'jump', '<label>Ugrás: <input type="text" inputmode="numeric" maxlength="4" placeholder="1–5000" aria-label="Feladat száma"></label><button class="ghostb">Mehet</button>'); f.addEventListener('submit', e => { e.preventDefault(); const n = +f.querySelector('input').value; if (n >= 1 && n <= COUNT) location.hash = link(l, n); else f.querySelector('input').select(); }); acts.append(f);
+  const nav = el('div', 'pnav'), sel = el('select'); sel.setAttribute('aria-label', 'Százas csoport'); for (let i = 0; i < COUNT / 100; i++) { let d = 0; for (let k = 1; k <= 100; k++) if (m[i * 100 + k]) d++; const o = el('option', '', `${i * 100 + 1}–${i * 100 + 100}${d ? ` (${d} kész)` : ''}`); o.value = i; sel.append(o); } sel.value = page; sel.addEventListener('change', () => list(l, +sel.value)); const pb = btn('ghostb', '←', () => list(l, page - 1), 'Előző száz'), nb = btn('ghostb', '→', () => list(l, page + 1), 'Következő száz'); pb.disabled = !page; nb.disabled = page === COUNT / 100 - 1; nav.append(pb, sel, nb);
+  const grid = el('div', 'chart'); for (let i = page * 100 + 1; i <= page * 100 + 100; i++) { const j = subjectAt(g, l, i), a = el('a', `n s-${j}${m[i] ? ' d' + m[i] : ''}${fits(l, i) ? '' : ' dim'}${i === w ? ' here' : ''}`, String(i)); a.href = link(l, i); a.setAttribute('aria-label', `${i}. feladat, ${SUBJ[j]}${m[i] === 2 ? ', piros pont' : m[i] ? ', kész' : ''}`); grid.append(a); }
+  const del = btn('plain', 'A szint haladásának törlése', () => { if (!del.sure) { del.sure = 1; del.textContent = 'Biztosan törlöd? Koppints még egyszer!'; return; } store.set(`gyakorlo.${G.id}.${l + 1}`, ''); store.set(`gyakorlo.hol.${G.id}.${l + 1}`, ''); list(l, 0); });
+  v.replaceChildren(top, acts, chips(l, () => list(l, page)), nav, grid, el('p', 'legend', '<span class="n d1">12</span> kész <span class="n d2">13</span> elsőre hibátlan: piros pont')); if (s.done || w) v.append(del); scrollTo(0, 0);
+}
+
+const GOOD = ['Ügyes vagy!', 'Szép munka!', 'Pontosan!', 'Ez az!', 'Nagyon jó!', 'Remek!'];
+const voice = () => window.speechSynthesis?.getVoices().find(v => /^hu/i.test(v.lang)), plain = s => String(s).replace(/<svg.*?<\/svg>/gs, ' ').replace(/<br>/g, '. ').replace(/<b class="gap"><\/b>/g, ' valami ').replace(/<span class="e.*?<\/span>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/−/g, ' mínusz ').replace(/ \+ /g, ' meg ').replace(/ =/g, ' az mennyi?').trim();
+export function exercise(l, n) {
+  show('ex'); const x = get(l, n), v = views.ex; store.set(`gyakorlo.hol.${G.id}.${l + 1}`, String(n)); store.set('gyakorlo.utolso', `${g}/${l}/${n}`); document.title = `${n}. ${x.title} – ${G.name}, ${LEVELS[l]}`;
+  let tries = 0, over = false, seen = false; const next = seek(l, n), prev = seek(l, n, -1), msg = el('p', 'msg'); msg.setAttribute('role', 'status');
+  const head = el('div', 'xhead', `<p class="crumb"><a href="#">${G.name}</a> › <a href="${link(l)}">${LEVELS[l]}</a> › ${n}.</p><h1 tabindex="-1"><span class="ti">${x.icon}</span> ${x.title}</h1><p class="how">${x.how}</p>`), old = marks(g, l)[n]; if (old) head.append(el('p', 'was', old === 2 ? '<b class="dots">Piros pont</b>, ezt már elsőre megoldottad.' : 'Ezt már megoldottad.'));
+  const win = first => { if (over) return; over = true; const val = seen ? 0 : first ? 2 : 1; if (val) mark(g, l, n, val); msg.className = 'msg good'; msg.innerHTML = seen ? 'Így néz ki a megoldás. Próbáld meg újra egyedül!' : `${GOOD[(n + tries) % GOOD.length]}${val === 2 ? ' <b class="stamp">piros pont</b>' : ''}`; if (seen) msg.className = 'msg'; check.hidden = true; help.hidden = true; again.hidden = !seen; nx.className = seen ? 'ghostb' : 'main'; if (!seen) nx.focus({ preventScroll: true }); $('#keypad').hidden = true; if (x.why && !seen) msg.append(' ' + x.why); };
+  const p = play(x, `${g}-${l}-${n}`, first => win(first && !tries)); cur = p;
+  const check = btn('main', 'Ellenőrzés', () => { if (over) return; const c = p.check(); if (c.ok) return win(!tries); tries++; msg.className = 'msg try'; msg.textContent = c.msg || (c.good ? `Eddig jó: ${c.good} / ${c.all}. A jelölteket nézd meg újra!` : 'Még nem jó. Nézd meg újra, menni fog!'); help.hidden = false; }), help = btn('ghostb', 'Mutasd a megoldást', () => { seen = true; p.reveal(); p.check(); win(false); }), again = btn('main', 'Újra egyedül', () => exercise(l, n)), nx = el('a', 'ghostb', next ? 'Következő →' : 'Vissza a listához'), pv = el('a', 'ghostb', '←'); help.hidden = !p.auto || x.t === 'memory'; again.hidden = true; check.hidden = !!p.auto; nx.href = next ? link(l, next) : link(l); if (prev) { pv.href = link(l, prev); pv.setAttribute('aria-label', 'Előző feladat'); }
+  const bar = el('div', 'bar'); if (prev) bar.append(pv); bar.append(check, again, help, nx);
+  const card = el('article', 'sheet' + (x.pre ? ' pre' : '')), body = el('div', 'body t-' + x.t); body.append(p.el); if (g < 2 || x.say) { const s = btn('ghostb say', '🔊 Felolvasás', () => { const u = new SpeechSynthesisUtterance([x.title, x.how, x.q, ...(x.qs || []).map(q => /[a-záéíóöőúüű]{2}/i.test(plain(q.q)) ? plain(q.q) : '')].filter(Boolean).map(plain).join('. ')); u.lang = 'hu-HU'; u.voice = voice(); u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); }); const on = () => s.hidden = !voice(); on(); window.speechSynthesis?.addEventListener?.('voiceschanged', on); head.append(s); }
+  card.append(head, body, msg, bar); card.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input') && !over) { const L = [...card.querySelectorAll('input')], i = L.indexOf(e.target); if (L[i + 1] && !L[i + 1].value) L[i + 1].focus(); else check.click(); } }); v.replaceChildren(card); scrollTo(0, 0); head.querySelector('h1').focus({ preventScroll: true });
+}
+
+/* számbillentyűzet érintőképernyőre */
+const kp = $('#keypad'); let kin = null, kt = 0;
+// Csak a koppintás befejezése után tűnhet el, különben elugrik az ujj alól a gomb.
+const later = () => { clearTimeout(kt); kt = setTimeout(() => kp.hidden = true, 350); };
+'1 2 3 4 5 6 7 8 9 − 0 , ⌫ / Tovább'.split(' ').forEach(k => { const b = btn(k === 'Tovább' ? 'main' : 'key', k, null, { '−': 'mínusz', ',': 'tizedesvessző', '⌫': 'törlés', '/': 'törtvonal' }[k]); b.addEventListener('pointerdown', e => { e.preventDefault(); if (!kin) return; if (k === 'Tovább') { const L = [...document.querySelectorAll('#ex input.num')].filter(i => !i.readOnly), n = L.slice(L.indexOf(kin) + 1).find(i => !i.value) || L.find(i => !i.value); if (n) { n.focus(); n.scrollIntoView({ block: 'center' }); } else { kin.blur(); kp.hidden = true; document.querySelector('.bar')?.scrollIntoView({ block: 'center' }); } return; } kin.value = k === '⌫' ? kin.value.slice(0, -1) : k === '−' ? (kin.value.startsWith('−') ? kin.value.slice(1) : '−' + kin.value) : (kin.value + k).slice(0, 14); kin.dispatchEvent(new Event('input')); }); kp.append(b); });
+document.addEventListener('focusin', e => { if (e.target.matches?.('input.num') && e.target.inputMode === 'none' && !e.target.readOnly) { clearTimeout(kt); kin = e.target; kp.hidden = false; setTimeout(() => kin.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); } else if (!kp.contains(e.target)) later(); });
+document.addEventListener('focusout', e => { if (e.target === kin) later(); });
+
+function route() { const m = location.hash.match(/^#([1-4])(?:-(\d{1,4}))?$/); if (!m) return levels(); const l = m[1] - 1, n = +m[2]; if (n >= 1 && n <= COUNT) exercise(l, n); else list(l); }
+addEventListener('hashchange', route); route();

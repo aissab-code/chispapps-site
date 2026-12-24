@@ -13,6 +13,7 @@ Public website of Chispapps (Aissa Bamogo Redondo, trading as Aissa Apps), serve
 | `/ludora/` | Ludora landing page, legal and support pages |
 | `/theteaparty/` | Landing page of the game The Tea Party: Break with the Crown (hand-written, not generated; called Landfall until 13 Nov 2026, and `/landfall/` and `/landfall/play/` now only forward here); `/theteaparty/play/` is the game itself, a Godot web export copied from `Colonize/build/web` (see `Colonize/CLAUDE.md`). Linked from the home page portfolio |
 | `/adentrines/` | Adentrines (Innerlings in English), interactive body cartoons, Spanish first. A finished Vite build copied in by `npm run publish:chispapps` in `Desktop/Python/Innerlings`: never edit it here. Linked from the home page portfolio |
+| `/gyakorlo/` | Gyakorló: Hungarian exercise site, 7 age groups × 4 levels × 5000 generated exercises, static, no print or PDF by design. Copied from `Desktop/Others/Hungarian excercise/gyakorlo-forras/site`: never edit it here. Not linked from the home page |
 
 Moved here on 25 Oct 2026 from the separate `aissab-code/*-legal` and `*-partners` repos, which now only redirect.
 

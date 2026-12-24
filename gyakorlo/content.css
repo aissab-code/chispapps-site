@@ -1,0 +1,25 @@
+/* A feladatok tartalmi elemei: a weboldal és a nyomtatott füzet is ezt használja. */
+.e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;display:inline-block;line-height:1.15;font-weight:400;font-style:normal}
+.e.x{position:relative;opacity:.55}.e.x::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 46%,#1b2a52 46% 54%,transparent 54%)}
+.e.sil{filter:brightness(0)}.e.big{font-size:1.9em}
+.many{display:inline-flex;flex-wrap:wrap;gap:.12em .18em;justify-content:center;vertical-align:middle;max-width:100%}
+.scat{gap:.35em .5em;font-size:1.5em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 .12em;font-size:.88em}.fr i{font-style:normal;padding:0 .22em}.fr i+i{border-top:.09em solid currentColor}
+.rt{border-top:.08em solid currentColor;padding:0 .1em 0 .06em;margin-left:-.04em}
+sup,sub{font-size:.68em;line-height:0}
+.gap{display:inline-block;min-width:1.7em;min-height:1.25em;border:.09em dashed #5b6b94;border-radius:.25em;vertical-align:middle;padding:0 .2em;line-height:1.25;text-align:center}
+.bigl{font-size:1.9em;line-height:1;font-weight:800}.wd,.rom{font-weight:800}.rom{letter-spacing:.04em}
+.coins{display:inline-flex;flex-wrap:wrap;gap:.35em;align-items:center;justify-content:center}
+.coin{display:inline-grid;place-items:center;border-radius:50%;width:2.3em;height:2.3em;font-weight:800;background:#e2e6ea;box-shadow:inset 0 0 0 .14em #9aa5b1;color:#1b2a52;font-size:.95em}
+.coin.c5,.coin.c20{background:#f0d78c;box-shadow:inset 0 0 0 .14em #b99526}.coin.c200{background:#e2e6ea;box-shadow:inset 0 0 0 .3em #d8b24a}.coin.c100{background:#f0d78c;box-shadow:inset 0 0 0 .3em #aab4be}.coin.c10{font-size:.9em}.coin.c50{font-size:1.02em}
+.note{display:inline-block;padding:.5em .8em;border-radius:.2em;font-weight:800;background:#e8c9c0;box-shadow:inset 0 0 0 .12em #a8573f;color:#1b2a52}.note.n1000{background:#c4d8ee;box-shadow:inset 0 0 0 .12em #3f6ea8}
+.fig{display:inline-block;width:calc(var(--w)*var(--k,1.15px));max-width:100%;height:auto;vertical-align:middle;overflow:visible;stroke:#1b2a52;stroke-width:2;fill:none;font-family:inherit}
+.fig text{stroke:none;fill:#1b2a52;font-weight:700}.tm{text-anchor:middle}
+.fig .pf{fill:#fff}.fig .sh{fill:#dcebfa}.fig .on{fill:#f9a03f}.fig .dot{fill:#d6362b;stroke:none}.fig .ds{stroke-dasharray:5 4;stroke-width:1.5}.fig .gr{stroke:#cfdcea;stroke-width:1}.fig .ax{stroke-width:1.6}.fig .cv{stroke:#d6362b;stroke-width:3;stroke-linejoin:round}
+.fig.sm{stroke-width:1.5}
+.story{line-height:1.6}.sys{font-weight:700;line-height:1.75;display:inline-block;text-align:left}
+.mx{display:inline-grid;grid-template-columns:repeat(3,auto);border:.12em solid #1b2a52;border-radius:.3em;background:#fff}.mx>span{padding:.25em;display:grid;place-items:center;min-width:3.6em;min-height:3.6em;border:.06em solid #b9c7da}
+.grid{display:inline-grid;grid-template-columns:repeat(var(--n),2.2em);border:.12em solid #1b2a52;background:#fff;border-radius:.2em}.grid>span{width:2.2em;height:2.2em;display:grid;place-items:center;border:.05em solid #b9c7da}
+.code{border-collapse:collapse;margin:0 auto;text-align:left}.code td{padding:.22em .6em;border-bottom:.06em solid #cfdcea}
+.arrows{gap:.2em}
+.code .many,:is(.opt,.op) .many:not(:has(:nth-child(7))){flex-wrap:nowrap}
