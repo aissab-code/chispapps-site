@@ -14,6 +14,7 @@ Public website of Chispapps (Aissa Bamogo Redondo, trading as Aissa Apps), serve
 | `/theteaparty/` | Landing page of the game The Tea Party: Break with the Crown (hand-written, not generated; called Landfall until 13 Nov 2026, and `/landfall/` and `/landfall/play/` now only forward here); `/theteaparty/play/` is the game itself, a Godot web export copied from `Colonize/build/web` (see `Colonize/CLAUDE.md`). Linked from the home page portfolio |
 | `/adentrines/` | Adentrines (Innerlings in English), interactive body cartoons, Spanish first. A finished Vite build copied in by `npm run publish:chispapps` in `Desktop/Python/Innerlings`: never edit it here. Linked from the home page portfolio |
 | `/gyakorlo/` | Gyakorló: Hungarian exercise site, 7 age groups × 4 levels × 5000 generated exercises, static, no print or PDF by design. Copied from `Desktop/Others/Hungarian excercise/gyakorlo-forras/site`: never edit it here. Not linked from the home page |
+| `/twentyskies/` | Twenty Skies: film about the weather (2 min 47 s, 1080p and 720p) with a button for each of its 20 skies, and the book as a PDF; `/twentyskies/book/` is the live book of 20 pages (WebGL). Built by `node tools/site.mjs` in `Desktop/Video creation/Twenty_Skies` and copied from its `output/website`: never edit it here. Not linked from the home page |
 
 Moved here on 25 Oct 2026 from the separate `aissab-code/*-legal` and `*-partners` repos, which now only redirect.
 

@@ -1,0 +1,36 @@
+// Page 6. Clouds: a sky with three storeys, and a lift that goes through all of them.
+{
+const VOL = `
+uniform float uH, uDrift;
+const float B0=1.25;     // flat base of the cumulus, km
+float cuTop(vec2 p){ float c=n2l(p*.0170+vec2(.13,.42),1.).r, d=n2l(p*.052+.37,1.).g; return smoothstep(.50,.86,c*.72+d*.40)*2.75; }
+float cu(vec3 p,bool full){ float h=p.y-B0; if(h<0.||h>3.) return 0.; vec2 q=p.xz+vec2(uDrift,0.); float top=cuTop(q); if(top<.05||h>top*1.15) return 0.; vec3 r=vec3(q.x,p.y,q.y); float f=1.-h/top; float b=n3l(r*.135,0.).a*.62+n3l(r*.36+.2,0.).a*.36; float d=min(f*1.5,.62+.3*f)+(b-.60)*2.05-.40; if(d<-.22) return 0.; if(full){ d-=(1.-n3(r*.98+.5).a)*.26-.12; d-=(n3(r*2.9+vec3(0,-uT*.004,0)).r-.42)*.30; } d*=smoothstep(0.,.10,h+.03*b); return sat(d*2.1); }
+float ac(vec3 p){ float h=(p.y-4.85)/.30; if(abs(h)>1.) return 0.; vec2 q=p.xz+vec2(uDrift*1.6,0.); float cov=smoothstep(.40,.66,n2l(q*.0125+.6,1.).r); if(cov<.01) return 0.; vec2 w=q+(n2l(q*.05,1.).rg-.5)*2.2; float cell=n3l(vec3(w.x*.30,p.y*.32,w.y*.24),0.).a*.66+n3(vec3(q.x*.95,p.y*.8,q.y*.95)).a*.30+(n3(vec3(q.x*2.6,p.y*2.,q.y*2.6)).r-.5)*.22; return sat((cell-.80+.42*cov-h*h*.34)*4.2); }
+vec4 ci(vec2 q){ q.x+=uDrift*2.4; vec2 w=q+(n2l(q*.006+.3,2.).rg-.5)*26.; float a=n2(w*vec2(.010,.034)+.2).r, b=n2(w*vec2(.026,.12)+.5).b, c=n2(w*vec2(.07,.40)).a; float s=smoothstep(.44,.80,a+.10)*(.30+.95*b)*(.62+.62*c); return vec4(vec3(1.),sat(s*.95)); }
+`;
+SKIES.add({
+ id:'clouds', title:'Clouds', kind:'Water, floating', sym:'clouds',
+ text:'A cloud is a place where rising air has cooled enough to show its water. An ordinary fair-weather cumulus holds about 500 tonnes of it, spread so thin that it floats. In 1803 a London chemist, Luke Howard, gave clouds the Latin names we still use.',
+ dial:{label:'Your height',min:0,max:12,step:.02,start:3.35,low:'Sea level',high:'12 km',read(v){const s=v<1.2?['Below the cumulus','Cumulus: flat bases, all at the height where the air reaches its dew point.']:v<3.6?['Among the cumulus','The tops grow as long as the air inside is warmer than the air around it.']:v<4.5?['Between the storeys','Altocumulus above you: a flock of small cells. From the ground each is one to three fingers wide at arm’s length.']:v<5.3?['In the altocumulus','Droplets here can stay liquid well below freezing.']:v<8.8?['The open upper air','Above you only cirrus is left, falling threads of ice.']:v<9.8?['In the cirrus','No water left. These clouds are ice crystals, combed out by the wind.']:['Above almost all weather','Airliners fly here. About three quarters of the air is below you.'];return{big:v.toFixed(1)+' km',small:s[0],note:s[1]}}},
+ S:{
+ vol: VOL+`
+ float od(vec3 p){ float l=.07, o=0.; for(int j=0;j<(HQ==1?7:4);j++){ vec3 q=p+uSun*l; o+=cu(q,HQ==1&&j<3)*l*(HQ==1?1.:1.25); l*=HQ==1?1.55:2.1; } return o; }
+ void main(){ vec3 rd=viewDir(), ro=vec3(0,uH,0); float dn=dither(), mu=dot(rd,uSun); vec3 amb=skyB(vec3(0,1,0),5.), low=skyB(vec3(rd.x,.05,rd.z),4.); vec3 col=vec3(0); float T=1.; float ph1=mix(hg(mu,.80),hg(mu,-.22),.30), ph2=hg(mu,.35), ph3=1./12.566; float dist=60., wsum=0.;
+  // altocumulus first or last, depending on which side of it we are
+  vec4 A=vec4(0); float tA=1e5; if(abs(rd.y)>.004){ float a=(4.55-uH)/rd.y, b=(5.15-uH)/rd.y, t0=max(min(a,b),0.), t1=min(max(a,b),70.); if(t1>t0&&t0<60.){ int N=HQ==1?26:9; t1=min(t1,t0+9.); float ds=(t1-t0)/float(N); tA=t0; float Ta=1.; vec3 ca=vec3(0); for(int i=0;i<N;i++){ vec3 p=ro+rd*(t0+(float(i)+dn)*ds); float d=ac(p); if(d<.01) continue; float o=ac(p+uSun*.12)*.12+ac(p+uSun*.30)*.22; float e=d*7.5*ds, al=1.-exp(-e); vec3 s=uSunC*(exp(-o*7.)*ph1*3.4+exp(-o*2.4)*ph2*1.6+exp(-o*.8)*ph3*2.2)+amb*(.55+.6*sat((p.y-4.55)/.6)); ca+=Ta*al*s; Ta*=1.-al; if(Ta<.02) break; } float f=exp(-t0*.016); A=vec4(ca,1.-Ta)*f; } }
+  float a=(B0-uH)/rd.y, b=(B0+2.9-uH)/rd.y; float t0=0., t1=0.; if(uH>B0&&uH<B0+2.9){ t1=rd.y>0.?b:a; } else { t0=min(a,b); t1=max(a,b); } if(t1>0.&&t0<60.){ t0=max(t0,0.); t1=min(t1,62.); float t=t0, g=HQ==1?.0125:.036, m=HQ==1?.030:.085; t+=dn*(m+g*t); int zero=0;
+   for(int i=0;i<(HQ==1?230:74);i++){ if(t>t1||T<.012) break; float ds=m+g*t; vec3 p=ro+rd*t; float d=cu(p,t<26.); if(d<=.003){ zero++; t+=ds*(zero>2?1.9:1.); continue; } if(zero>2){ t-=ds*.6; zero=0; continue; } zero=0; float o=od(p), hh=sat((p.y-B0)/2.2); float e=d*13.*ds, al=1.-exp(-e); float pw=1.-.62*exp(-d*13.*.22); vec3 s=uSunC*(exp(-o*11.)*ph1*4.2+exp(-o*3.6)*ph2*2.3+exp(-o*1.1)*ph3*2.6)*pw+amb*(.34+.95*hh)+low*.16; float f=exp(-t*.0155); s=mix(low*.98,s,f); col+=T*al*s; wsum+=T*al; dist=mix(dist,t,T*al); T*=1.-al; t+=ds; } }
+  if(tA<t0||(uH>4.8&&rd.y<0.&&tA<1e4)){ col=A.rgb+(1.-A.a)*col; } else { col=col+T*A.rgb; } T*=1.-A.a; O=vec4(col,1.-T); }`,
+ main: VOL+`
+ uniform sampler2D uTex;
+ void main(){ vec3 rd=viewDir(); vec2 u=gl_FragCoord.xy/uRes; vec3 amb=skyB(vec3(0,1,0),5.); vec3 c; float mu=dot(rd,uSun); float R=6371., hz=-sqrt(2.*uH/R);
+  float dsk=acos(clamp(mu,-1.,1.)); if(rd.y>hz){ c=sky(rd); c+=min(uSunC*60.,vec3(260.))*smoothstep(.0056,.0047,dsk); } else { float t=(uH+.03)/max(-rd.y,1e-4); float k=-rd.y, D=k*k-2.*uH/R; t=(k-sqrt(max(D,0.)))*R; vec2 p=rd.xz*t; float w=smoothstep(60.,2.,t); vec3 n=normalize(vec3((n2l(p*.55+vec2(uT*.006,0),clamp(log2(t*.35),0.,6.)).r-.5)*.24*w+(n2l(p*.021,1.).r-.5)*.05,1.,(n2l(p*.55+.5-vec2(0,uT*.005),clamp(log2(t*.35),0.,6.)).g-.5)*.24*w)); vec3 r=reflect(rd,n); r.y=abs(r.y); float fr=.02+.98*pow(1.-sat(-dot(rd,n)),5.); c=mix(vec3(.0035,.020,.038)*(uSunC*.35+amb*1.3),skyB(r,1.5),fr); float rough=.045+.02*w; float s=max(dot(r,uSun),0.); c+=uSunC*fr*exp(-(1.-s)/(rough*rough*2.))*3.4*2.; float sh=cuTop(p+vec2(uDrift,0.)+uSun.xz/uSun.y*B0); c*=1.-.45*smoothstep(.1,.7,sh)*exp(-t*.03); float f=1.-exp(-t*.0155*exp(-uH*.10)); c=mix(c,sky(vec3(rd.x,hz+.004,rd.z)),f); }
+  // cirrus: threads of ice at nine kilometres
+  if(abs(rd.y)>.003){ float t=(9.2-uH)/rd.y; if(t>0.){ vec4 k=ci(rd.xz*t); float f=exp(-t*.0135)*smoothstep(0.,.10,abs(rd.y))*smoothstep(0.,.35,abs(9.2-uH)+.15); float a=k.a*f*(rd.y>0.?.80:.55); vec3 s=uSunC*(hg(mu,.72)*1.5+.085)+amb*.55; c=mix(c,s,a); } }
+  vec4 v=textureLod(uTex,u,0.); vec2 e=1./vec2(textureSize(uTex,0)); if(HQ==0){ v=v*.4; v+=.15*(textureLod(uTex,u+e*vec2(.7,.3),0.)+textureLod(uTex,u+e*vec2(-.7,-.3),0.)+textureLod(uTex,u+e*vec2(-.3,.7),0.)+textureLod(uTex,u+e*vec2(.3,-.7),0.)); }
+  c=c*(1.-v.a)+v.rgb; float nearCi=smoothstep(.55,.0,abs(uH-9.2)); if(nearCi>0.){ float w=n3(vec3(rd.xy*1.7+uDrift*.6,rd.z)).r*.7+n3(rd*4.+uDrift).g*.4; c=mix(c,uSunC*(.10+hg(mu,.7))+amb*.6,nearCi*smoothstep(.35,.85,w)*.62); } O=vec4(c,1.); }`,
+ },
+ draw(E,{t,v,w,h}){ const H=.06+v*.995; E.atmos({el:26,az:47,mie:.75,alt:Math.min(H,12),ground:.09,gc:[.6,.9,1.3]}); E.view({pos:[0,H,0],yaw:0,pitch:key(v,[[0,14],[1.2,9],[3.4,0],[4.6,-3],[6,-9],[12,-15]]),fov:.56,shift:[.05,0],tall:{fov:.80,shift:[0,.2]}}); const U={uH:H,uDrift:t*.010+3.2}; const q=E.hq?1:.40,K=E.target(E.own('v'),w*q,h*q); E.pass('vol',K,U); if(!E.hq){if(this.lv!==undefined&&Math.abs(this.lv-v)>.004)this.mv=1;else this.mv=(this.mv||0)*.86;this.lv=v} const k=E.hist('h',K,mix(.12,.45,this.mv||0)); E.pass('main',E.S,{...U,uTex:k}); },
+ look:v=>({exp:key(v,[[0,.40],[3,.36],[12,.42]]),bloom:.07,sat:1.22,vig:.28,con:.5}),
+});
+}

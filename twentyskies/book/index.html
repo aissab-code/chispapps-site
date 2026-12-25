@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twenty skies, a live atlas of the weather</title>
+<meta name="description" content="An atlas of weather in twenty pages, drawn while you watch. Every page has one dial: turn it, and the weather changes.">
+<meta name="theme-color" content="#0a0d16">
+<link rel="canonical" href="https://chispapps.com/twentyskies/book/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chispapps">
+<meta property="og:title" content="Twenty skies, a live atlas of the weather">
+<meta property="og:description" content="An atlas of weather in twenty pages, drawn while you watch. Every page has one dial: turn it, and the weather changes.">
+<meta property="og:url" content="https://chispapps.com/twentyskies/book/">
+<meta property="og:image" content="https://chispapps.com/twentyskies/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<meta name="claude:search" content="An interactive atlas of weather in twenty full-screen pages: wind, dew, fog, rain, rainbow, clouds, heat, dust storm, thunderstorm, lightning, hail, tornado, the great winds, hurricane, sunset, snow, blizzard, ice storm, halo and aurora. Every scene is drawn live by code, and one dial per page changes the thing that causes the weather. Each page also explains its relatives, 126 phenomena in all, with facts and sources.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300..700&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%2316213a'/%3E%3Cpath d='M9 34a15 15 0 0 1 30 0' fill='none' stroke='%23ffd479' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>.film{margin-top:10px}.film a{display:inline-flex;align-items:center;min-height:44px}</style>
+</head>
+<body class="closed">
+
+<canvas id="view" aria-hidden="true"></canvas>
+<main id="book" tabindex="-1" aria-label="Twenty pages of weather"></main>
+
+<header id="bar">
+  <button id="home" class="plain">Twenty skies</button>
+  <nav id="strip" aria-label="Pages"></nav>
+  <div class="tools">
+    <button id="list" class="tool" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v5H4zM14 5h6v5h-6zM4 14h6v5H4zM14 14h6v5h-6z"/></svg><span id="count">Contents</span></button>
+    <button id="hide" class="tool" aria-pressed="false" aria-label="Hide the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h14"/><path class="slash" d="M5 21L19 3"/></svg></button>
+    <button id="sound" class="tool" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button id="full" class="tool" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </div>
+</header>
+
+<button id="prev" class="turn" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button id="next" class="turn" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+
+<aside id="sheet" aria-labelledby="sheet-title" hidden></aside>
+
+<section id="cover" aria-labelledby="cover-title">
+  <div id="reel" aria-hidden="true"></div>
+  <div class="front">
+    <h1 id="cover-title">Twenty skies</h1>
+    <p class="lead">An atlas of weather in twenty pages. Every page has one dial. Turn it, and the weather changes.</p>
+    <p class="go"><button id="open">Open with sound</button> <button id="quiet" class="line">Open silently</button></p>
+    <p class="film"><a href="../">Watch the film</a></p>
+    <p id="state" role="status">Loading the first page</p>
+  </div>
+  <p id="caption" aria-hidden="true"></p>
+</section>
+
+<dialog id="contents" aria-labelledby="contents-title"></dialog>
+
+<script src="core.js"></script>
+<script src="pages/01-wind.js"></script>
+<script src="pages/02-dew.js"></script>
+<script src="pages/03-fog.js"></script>
+<script src="pages/04-rain.js"></script>
+<script src="pages/05-rainbow.js"></script>
+<script src="pages/06-clouds.js"></script>
+<script src="pages/07-heat.js"></script>
+<script src="pages/08-dust.js"></script>
+<script src="pages/09-storm.js"></script>
+<script src="pages/10-lightning.js"></script>
+<script src="pages/11-hail.js"></script>
+<script src="pages/12-tornado.js"></script>
+<script src="pages/13-winds.js"></script>
+<script src="pages/14-hurricane.js"></script>
+<script src="pages/15-sunset.js"></script>
+<script src="pages/16-snow.js"></script>
+<script src="pages/17-blizzard.js"></script>
+<script src="pages/18-icestorm.js"></script>
+<script src="pages/19-halo.js"></script>
+<script src="pages/20-aurora.js"></script>
+<script src="atlas.js"></script>
+<script src="sound.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

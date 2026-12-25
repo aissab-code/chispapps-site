@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twenty skies, a film about the weather</title>
+<meta name="description" content="Twenty kinds of weather in under three minutes, from the first breath of wind to the aurora. Every picture and every sound was computed. No photographs, no footage.">
+<meta name="theme-color" content="#0a0d16">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://chispapps.com/twentyskies/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Chispapps">
+<meta property="og:title" content="Twenty skies, a film about the weather">
+<meta property="og:description" content="Twenty kinds of weather in under three minutes, from the first breath of wind to the aurora. Every picture and every sound was computed.">
+<meta property="og:url" content="https://chispapps.com/twentyskies/">
+<meta property="og:image" content="https://chispapps.com/twentyskies/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Green and violet northern lights over a snowy mountain and a still lake">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%2316213a'/%3E%3Cpath d='M9 34a15 15 0 0 1 30 0' fill='none' stroke='%23ffd479' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300..700&display=swap">
+<style>
+:root{--pad:clamp(18px,3.2vw,52px);--soft:rgb(255 255 255/.86);--wide:max(min(100% - 2*var(--pad),58rem),min(100% - 2*var(--pad),(100svh - 132px)*16/9));color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0d16;color:#fff;font:400 18px/1.5 "Ysabeau Office",Ysabeau,Candara,Optima,"Gill Sans Nova","Gill Sans","Segoe UI",system-ui,sans-serif;font-feature-settings:"tnum","lnum";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,p,ol{margin:0;padding:0}h1,h2{font-weight:400;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.solid{fill:currentColor;stroke:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+
+/* ---- the film; the page around it takes on the light of the sky that is playing ---- */
+.house{position:relative;isolation:isolate;overflow-x:clip;padding-top:env(safe-area-inset-top)}
+#glow{position:absolute;z-index:-1;left:50%;top:0;width:min(150vw,190vh);height:118%;transform:translateX(-50%);opacity:.5;filter:blur(64px) saturate(1.25);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);pointer-events:none}
+.bar{width:var(--wide);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:28px;padding:6px 0}
+.bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.bar a:hover{text-decoration:underline}
+.bar nav{display:flex;gap:28px}
+.stage{position:relative;width:var(--wide);margin:0 auto;aspect-ratio:16/9}
+video{display:block;width:100%;height:100%;background:#000;border-radius:6px}
+.front{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(20px,4vw,60px);border-radius:6px;background:linear-gradient(to top,rgb(20 18 26/.78),rgb(20 20 34/.45) 38%,transparent 72%);transition:opacity .5s,visibility .5s}
+.front h1{font-size:clamp(46px,8vw,118px);letter-spacing:-.018em;line-height:.95}
+.lead{font-size:clamp(18px,1.7vw,23px);line-height:1.4;max-width:31rem;margin:clamp(16px,2vw,28px) 0 22px;text-wrap:pretty}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.key{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px 0 20px;border-radius:5px;background:#fff;color:#10172a;font-size:19px;font-weight:500;text-decoration:none;transition:background .2s}
+.key svg{width:20px;height:20px;fill:currentColor;stroke:none}.key:hover{background:#e6ecfa}
+.key.line{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.6);padding:0 24px}.key.line:hover{background:rgb(255 255 255/.14)}
+.key.plain{padding:0 24px}
+.playing .front{opacity:0;visibility:hidden;pointer-events:none}
+
+/* ---- the twenty skies ---- */
+.skies{width:var(--wide);margin:clamp(44px,6vw,84px) auto 0}
+.skies h2,.live h2,.made h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.008em}
+.skies ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 14px;margin-top:26px}
+.skies button{position:relative;display:block;width:100%;text-align:left}
+.skies img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#182038;transition:filter .25s}
+.skies button:hover img{filter:brightness(1.18)}
+.skies .name{display:flex;align-items:center;gap:9px;min-height:36px;padding-top:7px;line-height:1.2}
+.skies .name svg{flex:none;width:25px;height:25px}.skies time{margin-left:auto;color:var(--soft);font-size:16px}
+.skies i{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;border-radius:4px;overflow:hidden;pointer-events:none}
+.skies i::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:calc(var(--k,0)*100%);background:var(--glow)}
+.skies [aria-current] i{box-shadow:inset 0 0 0 2px var(--glow)}
+
+/* ---- the live book ---- */
+.live{width:var(--wide);margin:clamp(56px,8vw,112px) auto 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.live img{display:block;width:100%;height:auto;border-radius:6px}
+.live p,.made p{max-width:34rem;margin-top:16px;text-wrap:pretty}.live .go{margin-top:24px}
+.made{width:var(--wide);margin:clamp(56px,8vw,104px) auto 0}
+.made p{max-width:42rem}
+footer{width:var(--wide);margin:clamp(56px,8vw,104px) auto 0;padding:18px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid rgb(255 255 255/.24);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;color:var(--soft)}
+footer a{display:inline-flex;align-items:center;min-height:32px}
+
+@media (max-width:1000px){.skies ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+  :root{--wide:calc(100% - 2*var(--pad))}.stage{width:100%;aspect-ratio:auto}video{height:auto;aspect-ratio:16/9;border-radius:0}
+  .front{position:static;padding:22px var(--pad) 0;background:none;transition:none}.playing .front{opacity:1;visibility:visible;pointer-events:auto}.front .go{flex-direction:column;align-items:flex-start}
+  .skies ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.skies time{display:none}.live{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="house">
+  <canvas id="glow" width="48" height="27" aria-hidden="true"></canvas>
+  <header class="bar"><a href="https://chispapps.com/">Chispapps</a><nav aria-label="Twenty skies"><a href="book/">Live book</a><a href="Twenty_Skies.pdf">PDF</a></nav></header>
+  <main class="stage" id="stage">
+    <video id="film" controls playsinline preload="metadata" poster="img/poster.webp" aria-label="Twenty skies, the film. It has music and weather sounds, but no speech.">
+      <source src="film/twenty-skies-720.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="film/twenty-skies-1080.mp4" type="video/mp4">
+      <track kind="chapters" src="film/chapters.vtt" srclang="en" label="Skies">
+    </video>
+    <div class="front">
+      <h1>Twenty skies</h1>
+      <p class="lead">Twenty kinds of weather in under three minutes, from the first breath of wind to the edge of space.</p>
+      <p class="go"><button class="key" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17l14.500-8.500z"/></svg><span>Play the film</span></button><span>2 min 46 s, with sound. It contains lightning flashes.</span></p>
+    </div>
+  </main>
+</div>
+
+<section class="skies" aria-labelledby="skies-title">
+  <h2 id="skies-title">Go straight to a sky</h2>
+  <ol>
+    <li><button data-t="0.00" style="--glow:#ffd27a"><img src="img/wind.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 38L41 38M41 38L37 38M10 38L4 24M17 38L11 24M24 38L20.500 30"/><path class="solid" d="M41 34.500a3.500 3.500 0 1 1 0 7a3.500 3.500 0 1 1 0-7"/></svg><span>Wind</span><time datetime="PT0S">0:00</time></span></button></li>
+    <li><button data-t="13.33" style="--glow:#ffe2c4"><img src="img/dew.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 35L41 27"/><path class="solid" d="M13 33.600a11 11 0 0 1 21.500-5z"/></svg><span>Dew and frost</span><time datetime="PT13S">0:13</time></span></button></li>
+    <li><button data-t="20.00" style="--glow:#fff0d2"><img src="img/fog.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 15H40M8 24H40M8 33H40"/></svg><span>Fog</span><time datetime="PT20S">0:20</time></span></button></li>
+    <li><button data-t="26.67" style="--glow:#ffcf9a"><img src="img/rain.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="solid" d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16"/></svg><span>Rain</span><time datetime="PT26S">0:26</time></span></button></li>
+    <li><button data-t="33.33" style="--glow:#ffe08a"><img src="img/rainbow.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34A17 17 0 0 1 41 34"/></svg><span>Rainbow</span><time datetime="PT33S">0:33</time></span></button></li>
+    <li><button data-t="40.00" style="--glow:#e8f2ff"><img src="img/clouds.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 33H40M12 33A12 12 0 0 1 36 33"/></svg><span>Clouds</span><time datetime="PT40S">0:40</time></span></button></li>
+    <li><button data-t="46.67" style="--glow:#ffb27a"><img src="img/heat.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 17C16 34 32 34 42 17M6 31C16 14 32 14 42 31"/></svg><span>Heat</span><time datetime="PT46S">0:46</time></span></button></li>
+    <li><button data-t="53.33" style="--glow:#ffc98a"><img src="img/dust.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M30 16C27 10 17 11 18 17.500C19 23.500 30 23.500 30 30.500C30 37.500 20 38 17.500 32M8 24H39M33 18L39.500 24L33 30"/></svg><span>Dust storm</span><time datetime="PT53S">0:53</time></span></button></li>
+    <li><button data-t="60.00" style="--glow:#ffb48a"><img src="img/storm.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 38V11H34M34 11L22 23L33 25L24 38M24 31V38.500H31"/></svg><span>Thunderstorm</span><time datetime="PT60S">1:00</time></span></button></li>
+    <li><button data-t="66.67" style="--glow:#cfe0ff"><img src="img/lightning.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M31 8L15 25H32L18 40M18 32V40.500H26.500"/></svg><span>Lightning</span><time datetime="PT66S">1:06</time></span></button></li>
+    <li><button data-t="73.33" style="--glow:#d8ccff"><img src="img/hail.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="solid" d="M24 10L40 37H8Z"/></svg><span>Hail</span><time datetime="PT73S">1:13</time></span></button></li>
+    <li><button data-t="80.00" style="--glow:#e9edcf"><img src="img/tornado.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M15 9C23 18 23 30 15 39M33 9C25 18 25 30 33 39"/></svg><span>Tornado</span><time datetime="PT80S">1:20</time></span></button></li>
+    <li><button data-t="86.67" style="--glow:#bfe0ff"><img src="img/winds.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 15C16 9 24 21 33 15M29 10.500L35.500 14L31 20M13 33C22 27 30 39 39 33M35 28.500L41.500 32L37 38"/></svg><span>The great winds</span><time datetime="PT86S">1:26</time></span></button></li>
+    <li><button data-t="93.33" style="--glow:#eaf4ff"><img src="img/hurricane.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 15.500a8.500 8.500 0 1 1 0 17a8.500 8.500 0 1 1 0-17M15.500 24C15.500 15 22 9 33 8M32.500 24C32.500 33 26 39 15 40"/></svg><span>Hurricane</span><time datetime="PT93S">1:33</time></span></button></li>
+    <li><button data-t="100.00" style="--glow:#ffd9a0"><img src="img/sunset.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33H43M13 33A11 11 0 0 1 35 33M24 8V16M20 12.500L24 16.500L28 12.500M9 17L12.500 20.500M39 17L35.500 20.500"/></svg><span>Sunset</span><time datetime="PT100S">1:40</time></span></button></li>
+    <li><button data-t="106.67" style="--glow:#eef2ff"><img src="img/snow.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 8V40M10.150 16L37.850 32M37.850 16L10.150 32"/></svg><span>Snow</span><time datetime="PT106S">1:46</time></span></button></li>
+    <li><button data-t="113.33" style="--glow:#ffd9a0"><img src="img/blizzard.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 24H40M33.500 17.500L40.500 24L33.500 30.500M24 40V8M17.500 14.500L24 7.500L30.500 14.500"/></svg><span>Blizzard</span><time datetime="PT113S">1:53</time></span></button></li>
+    <li><button data-t="120.00" style="--glow:#ffd8c0"><img src="img/icestorm.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 27C7 17 19 16 24 24S41 31 41 21"/></svg><span>Ice storm</span><time datetime="PT120S">2:00</time></span></button></li>
+    <li><button data-t="126.67" style="--glow:#fff1c4"><img src="img/halo.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 9a15 15 0 1 1 0 30a15 15 0 1 1 0-30M24 9V39M9 24H39"/></svg><span>Halo</span><time datetime="PT126S">2:06</time></span></button></li>
+    <li><button data-t="133.33" style="--glow:#a9ffd6"><img src="img/aurora.webp" alt="" width="560" height="315" loading="lazy"><i></i><span class="name"><svg class="sign" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 34A12 12 0 0 1 36 34M7 34H41M24 14V22M10 18L14.500 24M38 18L33.500 24"/></svg><span>Aurora</span><time datetime="PT133S">2:13</time></span></button></li>
+  </ol>
+</section>
+
+<section class="live" aria-labelledby="live-title">
+  <a href="book/#rainbow" tabindex="-1" aria-hidden="true"><img src="img/book.webp" alt="" width="1280" height="720" loading="lazy"></a>
+  <div>
+    <h2 id="live-title">Set the weather yourself</h2>
+    <p>The film was made from a live book. It has the same twenty skies, drawn while you watch, and every page has one dial. Turn the wind up from calm to hurricane force, or slow the rain down until the drops hang in the air.</p>
+    <p class="go"><a class="key plain" href="book/">Open the live book</a><a class="key line" href="Twenty_Skies.pdf">Read it as a PDF, 15 MB</a></p>
+  </div>
+</section>
+
+<section class="made" aria-labelledby="made-title">
+  <h2 id="made-title">Nothing here was filmed</h2>
+  <p>Every picture and every sound was computed: the light inside the raindrops, the ice crystals that bend sunlight into a halo, the snowflake growing out of vapour, the music and the thunder. The scenes are models, so sizes, distances and speeds are simplified.</p>
+</section>
+
+<footer><span>© 2026 Chispapps</span><a href="https://chispapps.com/">More from Chispapps</a></footer>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id), film = $('film'), keys = [...document.querySelectorAll('.skies button')], starts = keys.map(b => +b.dataset.t), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 760px)'), LEN = 166.667;
+const dress = () => { film.controls = narrow.matches || document.body.classList.contains('playing') }; dress();
+// on a phone the button stays in view, so there it also pauses the film
+const key = $('play'); let again = false; const say = () => { if (!narrow.matches && document.body.classList.contains('playing')) return; const on = !film.paused; key.lastElementChild.textContent = on ? 'Pause' : film.currentTime && !film.ended ? 'Resume' : again ? 'Play it again' : 'Play the film'; key.querySelector('path').setAttribute('d', on ? 'M6 4h4.500v16H6zM13.500 4H18v16h-4.500z' : 'M6 3.500v17l14.500-8.500z') };
+narrow.addEventListener('change', () => { dress(); say() });
+const seek = t => { if (film.readyState) film.currentTime = t; else { film.addEventListener('loadedmetadata', () => { film.currentTime = t }, { once: true }); film.load() } };
+const roll = () => { const p = film.play(); if (p) p.catch(() => { if (!film.paused) return; document.body.classList.remove('playing'); dress(); say() }) };
+film.addEventListener('play', () => { document.body.classList.add('playing'); dress(); say() }); film.addEventListener('pause', say);
+film.addEventListener('ended', () => { document.body.classList.remove('playing'); again = true; dress(); mark(-1); film.load(); soak(first, 1); say() });
+key.onclick = () => { if (narrow.matches && !film.paused) { film.pause(); return } document.body.classList.add('playing'); dress(); roll(); if (!narrow.matches) film.focus({ preventScroll: true }) };
+keys.forEach((b, i) => b.onclick = () => { seek(starts[i] ? starts[i] + .3 : 0); roll(); mark(i); $('stage').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }) });
+// the sky that is playing, and how much of it has gone by
+let now = -1; const mark = i => { if (i !== now) { keys[now]?.removeAttribute('aria-current'); keys[now]?.style.removeProperty('--k'); keys[i]?.setAttribute('aria-current', 'true'); now = i } };
+film.addEventListener('timeupdate', () => { if (film.ended || (film.paused && !film.currentTime)) return; const t = film.currentTime; let i = starts.length - 1; while (i > 0 && starts[i] > t + .05) i--; mark(i); keys[i].style.setProperty('--k', ((t - starts[i]) / ((starts[i + 1] ?? LEN) - starts[i])).toFixed(3)) });
+// the light around the film: a tiny, slowly changing copy of the picture
+const g = $('glow').getContext('2d'); g.filter = 'none'; const soak = (x, k) => { g.globalAlpha = k; try { g.drawImage(x, 0, 0, 48, 27) } catch { } }; const first = new Image(); first.onload = () => soak(first, 1); first.src = film.poster;
+if (!calm) setInterval(() => { if (!film.paused && !document.hidden && film.readyState > 1) soak(film, .14) }, 120);
+</script>
+</body>
+</html>
